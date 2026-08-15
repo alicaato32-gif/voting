@@ -1,0 +1,14 @@
+# Secrets - never commit
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Local database (SQLite - not used anymore)
+voting.db
+
+# Uploaded photos (local only - ephemeral on Render)
+static/uploads/*
+!static/uploads/.gitkeep

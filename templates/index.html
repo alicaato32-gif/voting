@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Voting System - Home{% endblock %}
+
+{% block content %}
+<div class="auth-page px-4">
+    <div class="text-center max-w-xl">
+        <div class="text-6xl mb-4">🗳️</div>
+        <h1 class="text-4xl font-bold text-gray-800">Voting System</h1>
+        <p class="text-gray-500 mt-3 text-lg">A simple student election management app.</p>
+
+        {% if not supabase_ready %}
+            <div class="mt-6 bg-amber-50 border border-amber-300 rounded-xl p-4 text-left text-sm text-amber-800">
+                <p class="font-bold">⚠️ Supabase not connected yet</p>
+                <ol class="list-decimal ml-5 mt-2 space-y-1">
+                    <li>Open your Supabase Dashboard → <b>SQL Editor</b></li>
+                    <li>Paste the contents of <b>supabase_schema.sql</b></li>
+                    <li>Click <b>Run</b>, then restart this app.</li>
+                </ol>
+            </div>
+        {% else %}
+            <div class="mt-6 inline-block bg-emerald-50 border border-emerald-300 text-emerald-700 rounded-full px-4 py-1.5 text-sm font-medium">
+                ✅ Connected to Supabase
+            </div>
+        {% endif %}
+
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="{{ url_for('student_login') }}"
+               class="card p-8 hover:ring-4 hover:ring-pink-300 transition group">
+                <div class="text-4xl group-hover:scale-110 transition">🎓</div>
+                <h2 class="text-xl font-bold text-pink-600 mt-3">Student Login</h2>
+                <p class="text-sm text-gray-500 mt-1">View elections, vote, and see results</p>
+                <span class="inline-block mt-4 bg-pink-600 text-white text-sm font-medium px-5 py-2 rounded-lg">Login</span>
+            </a>
+            <a href="{{ url_for('admin_login') }}"
+               class="card p-8 hover:ring-4 hover:ring-indigo-300 transition group">
+                <div class="text-4xl group-hover:scale-110 transition">🛠️</div>
+                <h2 class="text-xl font-bold text-indigo-600 mt-3">Admin Login</h2>
+                <p class="text-sm text-gray-500 mt-1">Manage students, candidates, and elections</p>
+                <span class="inline-block mt-4 bg-indigo-600 text-white text-sm font-medium px-5 py-2 rounded-lg">Login</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

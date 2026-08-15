@@ -1,0 +1,46 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Manage Candidates - Voting System{% endblock %}
+
+{% block admin_content %}
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <div>
+        <h1 class="text-3xl font-bold text-gray-800">Manage Candidates</h1>
+        <p class="text-gray-500 mt-1">{{ candidates|length }} candidate(s)</p>
+    </div>
+    <a href="{{ url_for('candidates_add') }}" class="bg-pink-600 hover:bg-pink-700 text-white font-medium px-4 py-2.5 rounded-lg transition">
+        + Add Candidate
+    </a>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+    {% for candidate in candidates %}
+        <div class="card p-5 flex flex-col">
+            <div class="flex items-start justify-between">
+                {% if candidate.photo %}
+                    <img src="{{ url_for('static', filename='uploads/' ~ candidate.photo) }}"
+                         alt="{{ candidate.name }}"
+                         class="w-12 h-12 rounded-full object-cover border-2 border-pink-200">
+                {% else %}
+                    <div class="w-12 h-12 rounded-full bg-pink-100 text-pink-700 font-bold flex items-center justify-center text-lg">
+                        {{ candidate.name[0] }}
+                    </div>
+                {% endif %}
+                <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full font-medium">{{ candidate.position }}</span>
+            </div>
+            <h3 class="font-bold text-gray-800 mt-3">{{ candidate.name }}</h3>
+            <p class="text-sm text-gray-500">{{ candidate.party or 'Independent' }}</p>
+            <p class="text-sm text-gray-600 mt-2 italic">"{{ candidate.motto or 'No motto' }}"</p>
+            <div class="mt-auto pt-4 flex gap-2">
+                <a href="{{ url_for('candidates_edit', candidate_id=candidate.id) }}"
+                   class="flex-1 text-center text-xs bg-amber-100 hover:bg-amber-200 text-amber-700 px-3 py-1.5 rounded-lg">Edit</a>
+                <a href="{{ url_for('candidates_delete', candidate_id=candidate.id) }}"
+                   onclick="return confirm('Delete {{ candidate.name }}? This also removes their votes.')"
+                   class="flex-1 text-center text-xs bg-red-100 hover:bg-red-200 text-red-700 px-3 py-1.5 rounded-lg">Delete</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="card p-8 text-center text-gray-400 md:col-span-2 xl:col-span-3">No candidates found. Add your first candidate!</div>
+    {% endfor %}
+</div>
+{% endblock %}

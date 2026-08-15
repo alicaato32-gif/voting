@@ -1,0 +1,46 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Results - Voting System{% endblock %}
+
+{% block admin_content %}
+<h1 class="text-3xl font-bold text-gray-800 mb-6">Election Results</h1>
+
+{% for election in elections %}
+    <div class="card p-6 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+                <h2 class="text-xl font-bold text-gray-800">{{ election.title }}</h2>
+                <p class="text-sm text-gray-500">Total votes cast: <b class="text-indigo-600">{{ election.total_votes }}</b></p>
+            </div>
+            <span class="text-xs px-2 py-1 rounded-full font-medium {% if election.is_open %}bg-emerald-100 text-emerald-700{% else %}bg-gray-200 text-gray-600{% endif %}">
+                {{ 'Open' if election.is_open else 'Closed' }}
+            </span>
+        </div>
+
+        {% set rows = results_by_election[election.id] %}
+        {% set max_votes = rows[0].votes if rows else 0 %}
+        <div class="space-y-3">
+            {% for row in rows %}
+                {% set pct = (row.votes * 100 / max_votes) if max_votes > 0 else 0 %}
+                <div class="flex items-center gap-3">
+                    <div class="w-40 shrink-0">
+                        <p class="text-sm font-medium text-gray-700 truncate">{{ row.name }}</p>
+                        <p class="text-xs text-gray-400">{{ row.party }}</p>
+                    </div>
+                    <div class="flex-1 bg-gray-100 rounded-full h-4 overflow-hidden">
+                        <div class="h-4 rounded-full {% if loop.first and row.votes > 0 %}bg-emerald-500{% else %}bg-indigo-500{% endif %}"
+                             style="width: {{ pct }}%"></div>
+                    </div>
+                    <p class="w-16 text-right text-sm font-bold {% if loop.first and row.votes > 0 %}text-emerald-600{% else %}text-gray-700{% endif %}">
+                        {{ row.votes }} {{ '👑' if loop.first and row.votes > 0 }}
+                    </p>
+                </div>
+            {% else %}
+                <p class="text-gray-400 text-sm">No candidates.</p>
+            {% endfor %}
+        </div>
+    </div>
+{% else %}
+    <div class="card p-8 text-center text-gray-400">No elections to show results for yet.</div>
+{% endfor %}
+{% endblock %}

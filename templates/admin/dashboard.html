@@ -1,0 +1,65 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Admin Dashboard - Voting System{% endblock %}
+
+{% block admin_content %}
+<h1 class="text-3xl font-bold text-gray-800 mb-2">Admin Dashboard</h1>
+<p class="text-gray-500 mb-6">Overview of your voting system.</p>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="card p-5 border-l-4 border-indigo-500">
+        <p class="text-sm text-gray-500 font-medium">Students</p>
+        <p class="text-3xl font-bold text-indigo-600">{{ total_students }}</p>
+        <a href="{{ url_for('students_list') }}" class="text-xs text-indigo-500 hover:underline">Manage →</a>
+    </div>
+    <div class="card p-5 border-l-4 border-pink-500">
+        <p class="text-sm text-gray-500 font-medium">Candidates</p>
+        <p class="text-3xl font-bold text-pink-600">{{ total_candidates }}</p>
+        <a href="{{ url_for('candidates_list') }}" class="text-xs text-pink-500 hover:underline">Manage →</a>
+    </div>
+    <div class="card p-5 border-l-4 border-emerald-500">
+        <p class="text-sm text-gray-500 font-medium">Elections</p>
+        <p class="text-3xl font-bold text-emerald-600">{{ total_elections }}</p>
+        <a href="{{ url_for('elections_list') }}" class="text-xs text-emerald-500 hover:underline">Manage →</a>
+    </div>
+    <div class="card p-5 border-l-4 border-amber-500">
+        <p class="text-sm text-gray-500 font-medium">Total Votes</p>
+        <p class="text-3xl font-bold text-amber-600">{{ total_votes }}</p>
+        <a href="{{ url_for('admin_results') }}" class="text-xs text-amber-500 hover:underline">Results →</a>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="card p-6">
+        <h2 class="font-bold text-gray-800 mb-4">Recent Elections</h2>
+        {% if recent_elections %}
+            <ul class="divide-y divide-gray-100">
+                {% for election in recent_elections %}
+                    <li class="py-3 flex items-center justify-between">
+                        <div>
+                            <p class="font-medium text-gray-800">{{ election.title }}</p>
+                            <p class="text-xs text-gray-400">{{ election.description }}</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 rounded-full {% if election.is_open %}bg-emerald-100 text-emerald-700{% else %}bg-gray-100 text-gray-500{% endif %}">
+                            {{ 'Open' if election.is_open else 'Closed' }}
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-gray-400 text-sm">No elections yet.</p>
+        {% endif %}
+        <a href="{{ url_for('elections_add') }}" class="inline-block mt-4 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg">+ Create Election</a>
+    </div>
+
+    <div class="card p-6">
+        <h2 class="font-bold text-gray-800 mb-4">Quick Actions</h2>
+        <div class="space-y-3">
+            <a href="{{ url_for('students_add') }}" class="flex items-center gap-3 p-3 bg-indigo-50 hover:bg-indigo-100 rounded-lg text-indigo-700 font-medium">👤 Add Student</a>
+            <a href="{{ url_for('candidates_add') }}" class="flex items-center gap-3 p-3 bg-pink-50 hover:bg-pink-100 rounded-lg text-pink-700 font-medium">🏆 Add Candidate</a>
+            <a href="{{ url_for('elections_add') }}" class="flex items-center gap-3 p-3 bg-emerald-50 hover:bg-emerald-100 rounded-lg text-emerald-700 font-medium">🗳️ Create Election</a>
+            <a href="{{ url_for('admin_results') }}" class="flex items-center gap-3 p-3 bg-amber-50 hover:bg-amber-100 rounded-lg text-amber-700 font-medium">📊 View Results</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

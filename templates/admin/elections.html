@@ -1,0 +1,48 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Manage Elections - Voting System{% endblock %}
+
+{% block admin_content %}
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <div>
+        <h1 class="text-3xl font-bold text-gray-800">Manage Elections</h1>
+        <p class="text-gray-500 mt-1">Create elections and open/close them for voting</p>
+    </div>
+    <a href="{{ url_for('elections_add') }}" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-4 py-2.5 rounded-lg transition">
+        + Create Election
+    </a>
+</div>
+
+<div class="space-y-4">
+    {% for election in elections %}
+        <div class="card p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl
+                            {% if election.is_open %}bg-emerald-100{% else %}bg-gray-100{% endif %}">🗳️</div>
+                <div>
+                    <h3 class="font-bold text-gray-800">{{ election.title }}</h3>
+                    <p class="text-sm text-gray-500">{{ election.description or 'No description' }}</p>
+                    <span class="inline-block mt-2 text-xs px-2 py-1 rounded-full font-medium
+                                 {% if election.is_open %}bg-emerald-100 text-emerald-700{% else %}bg-gray-200 text-gray-600{% endif %}">
+                        {{ '🟢 OPEN - voting in progress' if election.is_open else '⭕ CLOSED - voting stopped' }}
+                    </span>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <a href="{{ url_for('elections_toggle', election_id=election.id) }}"
+                   class="text-sm px-4 py-2 rounded-lg font-medium transition
+                          {% if election.is_open %}bg-red-100 text-red-700 hover:bg-red-200{% else %}bg-emerald-100 text-emerald-700 hover:bg-emerald-200{% endif %}">
+                    {{ 'Close Election' if election.is_open else 'Open Election' }}
+                </a>
+                <a href="{{ url_for('elections_edit', election_id=election.id) }}"
+                   class="text-sm bg-amber-100 hover:bg-amber-200 text-amber-700 px-4 py-2 rounded-lg font-medium">Edit</a>
+                <a href="{{ url_for('elections_delete', election_id=election.id) }}"
+                   onclick="return confirm('Delete {{ election.title }} and all its votes?')"
+                   class="text-sm bg-red-100 hover:bg-red-200 text-red-700 px-4 py-2 rounded-lg font-medium">Delete</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="card p-8 text-center text-gray-400">No elections yet. Create your first election!</div>
+    {% endfor %}
+</div>
+{% endblock %}
